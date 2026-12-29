@@ -1,0 +1,390 @@
+/**
+ * Design System — Semantic Tokens
+ * Theme: Light
+ */
+
+
+@theme{
+  /* ================================================================== */
+  /* Background                                                         */
+  /* ================================================================== */
+
+  --color-background: var(--color-neutral-50);
+  --color-background-muted: var(--color-neutral-100);
+  --color-background-subtle: var(--color-neutral-0);
+  --color-background-hover: var(--color-neutral-100);
+  --color-background-active: var(--color-neutral-200);
+  --color-background-selected: var(--color-brand-50);
+
+  /* Loading overlay */
+  --color-bg-loading: var(--color-neutral-50);
+  --color-text-loading: var(--color-neutral-900);
+  --color-text-loading-secondary: var(--color-neutral-600);
+
+  /* ================================================================== */
+  /* Surface                                                            */
+  /* ================================================================== */
+
+  --color-surface: var(--color-neutral-0);
+  --color-surface-muted: var(--color-neutral-100);
+  --color-surface-subtle: var(--color-neutral-50);
+  --color-surface-elevated: var(--color-neutral-0);
+  --color-surface-hover: var(--color-neutral-50);
+  --color-surface-active: var(--color-neutral-100);
+  --color-surface-selected: var(--color-brand-50);
+  --color-surface-disabled: var(--color-neutral-100);
+
+  /* ================================================================== */
+  /* Text                                                               */
+  /* ================================================================== */
+
+  --color-text: var(--color-neutral-700);
+  --color-text-title: var(--color-brand-900);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-tertiary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-placeholder: var(--color-neutral-400);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-text-link: var(--color-brand-600);
+  --color-text-link-hover: var(--color-brand-700);
+  --color-text-link-active: var(--color-brand-800);
+
+  /* ================================================================== */
+  /* Border                                                             */
+  /* ================================================================== */
+
+  --color-border: var(--color-neutral-300);
+  --color-border-subtle: var(--color-neutral-100);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-hover: var(--color-neutral-400);
+  --color-border-active: var(--color-neutral-500);
+  --color-border-focus: var(--color-brand-500);
+  --color-border-disabled: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Primary                                                            */
+  /* ================================================================== */
+
+  --color-primary: var(--color-brand-500);
+  --color-primary-hover: var(--color-brand-600);
+  --color-primary-active: var(--color-brand-700);
+  --color-primary-subtle: var(--color-brand-50);
+  --color-primary-muted: var(--color-brand-100);
+  --color-primary-strong: var(--color-brand-700);
+  --color-primary-disabled: var(--color-brand-300);
+  --color-primary-foreground: var(--color-neutral-0);
+
+  /* ================================================================== */
+  /* Secondary                                                          */
+  /* ================================================================== */
+
+  --color-secondary: var(--color-neutral-600);
+  --color-secondary-hover: var(--color-neutral-700);
+  --color-secondary-active: var(--color-neutral-800);
+  --color-secondary-subtle: var(--color-neutral-100);
+  --color-secondary-muted: var(--color-neutral-200);
+  --color-secondary-foreground: var(--color-neutral-0);
+
+  /* ================================================================== */
+  /* Success                                                            */
+  /* ================================================================== */
+
+  --color-success: var(--color-success-500);
+  --color-success-hover: var(--color-success-600);
+  --color-success-active: var(--color-success-700);
+  --color-success-subtle: var(--color-success-50);
+  --color-success-muted: var(--color-success-100);
+  --color-success-strong: var(--color-success-700);
+  --color-success-foreground: var(--color-neutral-0);
+  --color-success-text: var(--color-success-700);
+  --color-success-border: var(--color-success-200);
+
+  /* ================================================================== */
+  /* Error                                                              */
+  /* ================================================================== */
+
+  --color-error: var(--color-error-500);
+  --color-error-hover: var(--color-error-600);
+  --color-error-active: var(--color-error-700);
+  --color-error-subtle: var(--color-error-50);
+  --color-error-muted: var(--color-error-100);
+  --color-error-strong: var(--color-error-700);
+  --color-error-foreground: var(--color-neutral-0);
+  --color-error-text: var(--color-error-700);
+  --color-error-border: var(--color-error-200);
+
+  /* ================================================================== */
+  /* Warning                                                            */
+  /* ================================================================== */
+
+  --color-warning: var(--color-warning-500);
+  --color-warning-hover: var(--color-warning-600);
+  --color-warning-active: var(--color-warning-700);
+  --color-warning-subtle: var(--color-warning-50);
+  --color-warning-muted: var(--color-warning-100);
+  --color-warning-strong: var(--color-warning-700);
+  --color-warning-foreground: var(--color-neutral-900);
+  --color-warning-text: var(--color-warning-700);
+  --color-warning-border: var(--color-warning-200);
+
+  /* ================================================================== */
+  /* Info                                                               */
+  /* ================================================================== */
+
+  --color-info: var(--color-info-500);
+  --color-info-hover: var(--color-info-600);
+  --color-info-active: var(--color-info-700);
+  --color-info-subtle: var(--color-info-50);
+  --color-info-muted: var(--color-info-100);
+  --color-info-strong: var(--color-info-700);
+  --color-info-foreground: var(--color-neutral-0);
+  --color-info-text: var(--color-info-700);
+  --color-info-border: var(--color-info-200);
+
+  /* ================================================================== */
+  /* Accent                                                             */
+  /* ================================================================== */
+
+  --color-accent: var(--color-accent-500);
+  --color-accent-hover: var(--color-accent-600);
+  --color-accent-active: var(--color-accent-700);
+  --color-accent-subtle: var(--color-accent-50);
+  --color-accent-muted: var(--color-accent-100);
+  --color-accent-strong: var(--color-accent-700);
+  --color-accent-foreground: var(--color-neutral-0);
+  --color-accent-text: var(--color-accent-700);
+  --color-accent-border: var(--color-accent-200);
+
+  /* ================================================================== */
+  /* Icon                                                               */
+  /* ================================================================== */
+
+  --color-icon: var(--color-neutral-700);
+  --color-icon-secondary: var(--color-neutral-600);
+  --color-icon-muted: var(--color-neutral-500);
+  --color-icon-placeholder: var(--color-neutral-400);
+  --color-icon-disabled: var(--color-neutral-400);
+  --color-icon-hover: var(--color-neutral-900);
+  --color-icon-active: var(--color-neutral-900);
+  --color-icon-primary: var(--color-brand-600);
+  --color-icon-inverse: var(--color-neutral-0);
+
+  /* ================================================================== */
+  /* Input                                                              */
+  /* ================================================================== */
+
+  --color-input-background: var(--color-neutral-0);
+  --color-input-background-hover: var(--color-neutral-50);
+  --color-input-background-focus: var(--color-neutral-0);
+  --color-input-background-disabled: var(--color-neutral-100);
+
+  --color-input-text: var(--color-neutral-900);
+  --color-input-text-placeholder: var(--color-neutral-400);
+  --color-input-text-disabled: var(--color-neutral-400);
+
+  --color-input-border: var(--color-neutral-300);
+  --color-input-border-hover: var(--color-neutral-400);
+  --color-input-border-focus: var(--color-brand-500);
+  --color-input-border-error: var(--color-error-500);
+  --color-input-border-success: var(--color-success-500);
+  --color-input-border-disabled: var(--color-neutral-200);
+
+
+  /* ================================================================== */
+  /* Focus                                                              */
+  /* ================================================================== */
+
+  --color-focus-ring: var(--color-brand-500);
+  --color-focus-ring-offset: var(--color-neutral-0);
+
+  /* ================================================================== */
+  /* Selection                                                          */
+  /* ================================================================== */
+
+  --color-selection-background: var(--color-brand-100);
+  --color-selection-text: var(--color-brand-900);
+
+  /* ================================================================== */
+  /* Overlay                                                            */
+  /* ================================================================== */
+
+  --color-overlay-subtle: rgb(15 23 42 / 0.25);
+  --color-overlay: rgb(15 23 42 / 0.5);
+  --color-overlay-strong: rgb(15 23 42 / 0.7);
+
+  /* ================================================================== */
+  /* Scrim                                                              */
+  /* ================================================================== */
+
+  --color-scrim: rgb(15 23 42 / 0.5);
+
+  /* ================================================================== */
+  /* Scrollbar                                                          */
+  /* ================================================================== */
+
+  --color-scrollbar-track: var(--color-neutral-100);
+  --color-scrollbar-thumb: var(--color-neutral-300);
+  --color-scrollbar-thumb-hover: var(--color-neutral-400);
+  --color-scrollbar-thumb-active: var(--color-neutral-500);
+
+  /* ================================================================== */
+  /* Code / Preformatted                                                */
+  /* ================================================================== */
+
+  --color-code-background: var(--color-neutral-100);
+  --color-code-text: var(--color-neutral-800);
+  --color-code-border: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Disabled                                                           */
+  /* ================================================================== */
+
+  --color-disabled-background: var(--color-neutral-100);
+  --color-disabled-text: var(--color-neutral-400);
+  --color-disabled-border: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Skeleton                                                           */
+  /* ================================================================== */
+
+  --color-skeleton: var(--color-neutral-300);
+  --color-skeleton-highlight: var(--color-neutral-100);
+
+  /* ================================================================== */
+  /* Rating                                                             */
+  /* ================================================================== */
+
+  --color-rating: var(--color-warning-500);
+  --color-rating-empty: var(--color-neutral-300);
+
+  /* ================================================================== */
+  /* Favorite                                                           */
+  /* ================================================================== */
+
+  --color-favorite: var(--color-error-500);
+  --color-favorite-hover: var(--color-error-600);
+  --color-favorite-active: var(--color-error-700);
+
+  /* ================================================================== */
+  /* Divider                                                             */
+  /* ================================================================== */
+
+  --color-divider: var(--color-neutral-200);
+  --color-divider-strong: var(--color-neutral-300);
+
+  /* ================================================================== */
+  /* Badge                                                              */
+  /* ================================================================== */
+
+  --color-badge-neutral-background: var(--color-neutral-100);
+  --color-badge-neutral-text: var(--color-neutral-700);
+  --color-badge-neutral-border: var(--color-neutral-200);
+
+  --color-badge-primary-background: var(--color-brand-50);
+  --color-badge-primary-text: var(--color-brand-700);
+  --color-badge-primary-border: var(--color-brand-200);
+
+  --color-badge-success-background: var(--color-success-50);
+  --color-badge-success-text: var(--color-success-700);
+  --color-badge-success-border: var(--color-success-200);
+
+  --color-badge-error-background: var(--color-error-50);
+  --color-badge-error-text: var(--color-error-700);
+  --color-badge-error-border: var(--color-error-200);
+
+  --color-badge-warning-background: var(--color-warning-50);
+  --color-badge-warning-text: var(--color-warning-700);
+  --color-badge-warning-border: var(--color-warning-200);
+
+  --color-badge-info-background: var(--color-info-50);
+  --color-badge-info-text: var(--color-info-700);
+  --color-badge-info-border: var(--color-info-200);
+
+  /* ================================================================== */
+  /* Navigation                                                         */
+  /* ================================================================== */
+
+  --color-navigation-background: var(--color-neutral-0);
+  --color-navigation-text: var(--color-neutral-700);
+  --color-navigation-text-hover: var(--color-neutral-900);
+  --color-navigation-text-active: var(--color-brand-600);
+  --color-navigation-background-hover: var(--color-neutral-100);
+  --color-navigation-background-active: var(--color-brand-50);
+  --color-navigation-border: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Tooltip                                                            */
+  /* ================================================================== */
+
+  --color-tooltip-background: var(--color-neutral-900);
+  --color-tooltip-text: var(--color-neutral-0);
+  --color-tooltip-border: var(--color-neutral-800);
+
+  /* ================================================================== */
+  /* Popover                                                            */
+  /* ================================================================== */
+
+  --color-popover-background: var(--color-neutral-0);
+  --color-popover-text: var(--color-neutral-900);
+  --color-popover-border: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Dialog                                                             */
+  /* ================================================================== */
+
+  --color-dialog-background: var(--color-neutral-0);
+  --color-dialog-text: var(--color-neutral-900);
+  --color-dialog-border: var(--color-neutral-200);
+
+  /* ================================================================== */
+  /* Table                                                              */
+  /* ================================================================== */
+
+  --color-table-background: var(--color-neutral-0);
+  --color-table-header-background: var(--color-neutral-50);
+  --color-table-row-hover: var(--color-neutral-50);
+  --color-table-row-selected: var(--color-brand-50);
+  --color-table-border: var(--color-neutral-200);
+  --color-table-text: var(--color-neutral-900);
+  --color-table-text-muted: var(--color-neutral-500);
+
+  /* ================================================================== */
+  /* Link                                                               */
+  /* ================================================================== */
+
+  --color-link: var(--color-brand-600);
+  --color-link-hover: var(--color-brand-700);
+  --color-link-active: var(--color-brand-800);
+  --color-link-visited: var(--color-accent-700);
+  --color-link-disabled: var(--color-neutral-400);
+
+  /* ================================================================== */
+  /* Form Validation                                                    */
+  /* ================================================================== */
+
+  --color-validation-success: var(--color-success-600);
+  --color-validation-error: var(--color-error-600);
+  --color-validation-warning: var(--color-warning-600);
+  --color-validation-info: var(--color-info-600);
+
+  /* ================================================================== */
+  /* Status                                                             */
+  /* ================================================================== */
+
+  --color-status-online: var(--color-success-500);
+  --color-status-offline: var(--color-neutral-400);
+  --color-status-busy: var(--color-error-500);
+  --color-status-away: var(--color-warning-500);
+  --color-status-pending: var(--color-warning-500);
+  --color-status-completed: var(--color-success-500);
+
+
+  --color-hero-overlay: 255, 255, 255;
+  --opacity-hero-start: 0.5;
+  --opacity-hero-middle: 0.3;
+  --opacity-hero-end: 0.15;
+  --opacity-hero-bottom: 0.1;
+
+  
+}

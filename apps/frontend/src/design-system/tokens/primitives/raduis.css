@@ -1,0 +1,40 @@
+/**
+ * Design System — Border Radius
+ *
+ * Définit les valeurs primitives utilisées pour les arrondis
+ * des éléments de l'interface.
+ *
+ * Convention :
+ * - Les primitives représentent uniquement des valeurs.
+ * - Le choix du radius adapté à un composant appartient
+ *   aux tokens sémantiques ou aux component tokens.
+ */
+
+:root {
+  /* Aucun arrondi */
+  --radius-none: 0px;
+
+  /* Très petit */
+  --radius-xs: 2px;
+
+  /* Petit */
+  --radius-sm: 4px;
+
+  /* Moyen */
+  --radius-md: 6px;
+
+  /* Standard */
+  --radius-lg: 8px;
+
+  /* Grand */
+  --radius-xl: 12px;
+
+  /* Très grand */
+  --radius-2xl: 16px;
+
+  /* Extra large */
+  --radius-3xl: 24px;
+
+  /* Pilule */
+  --radius-full: 9999px;
+}

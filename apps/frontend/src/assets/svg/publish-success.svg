@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Illustration de publication réussie">
+<rect width="1920" height="1080" rx="56" fill="#EFF6FF"/><circle cx="960" cy="520" r="360" fill="#DBEAFE"/>
+<g transform="translate(610 170)"><rect x="80" y="80" width="540" height="650" rx="40" fill="#fff" stroke="#93C5FD" stroke-width="18"/><rect x="210" y="25" width="280" height="100" rx="26" fill="#2563EB"/><path d="M260 75h180" stroke="#fff" stroke-width="18" stroke-linecap="round"/><g stroke="#BFDBFE" stroke-width="20" stroke-linecap="round"><path d="M190 250h320M190 340h260M190 430h320M190 520h230"/></g><g fill="#2563EB"><circle cx="145" cy="250" r="24"/><circle cx="145" cy="340" r="24"/><circle cx="145" cy="430" r="24"/><circle cx="145" cy="520" r="24"/></g></g>
+<g transform="translate(1120 510)"><path d="M0 100 120 0l120 100v180H0Z" fill="#1D4ED8"/><path d="M30 115 120 40l90 75v135H30Z" fill="#60A5FA"/><path d="M75 250v-75h90v75" fill="#EFF6FF"/><circle cx="245" cy="30" r="100" fill="#16A34A"/><path d="m195 30 35 35 70-80" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

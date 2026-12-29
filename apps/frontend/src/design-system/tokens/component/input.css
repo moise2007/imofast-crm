@@ -1,0 +1,224 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.input-label {
+  font-weight: 500;
+  color: var(--input-label-color);
+  transition: color 0.2s;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.input-container:focus-within {
+  border-color: var(--input-focus-border);
+  opacity: 0.9;
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.input-container.is-invalid {
+  border-color: var(--input-error-color);
+}
+
+.input-container.is-invalid:focus-within {
+  box-shadow: 0 0 0 3px var(--input-error-ring);
+}
+
+.input-container.size-sm { height: 34px; }
+.input-container.size-md { height: 42px; }
+.input-container.size-lg { height: 50px; }
+.input-container.size-big { height: 58px; }
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  color: var(--input-icon-color);
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.input-icon:hover {
+  color: var(--input-icon-hover);
+}
+
+.input-field {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--input-text-color);
+  padding: 0 12px;
+}
+
+.input-field::placeholder {
+  color: var(--input-placeholder-color);
+}
+
+.input-field::-webkit-inner-spin-button,
+.input-field::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-container:has(.icon-left) .input-field {
+  padding-left: 0;
+}
+
+.input-container:has(.icon-right) .input-field {
+  padding-right: 0;
+}
+
+.input-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.input-error-text {
+  font-size: 12px;
+  color: var(--input-error-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-error-text::before {
+  content: "●";
+  font-size: 6px;
+  vertical-align: middle;
+}
+
+
+
+
+
+
+
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.select-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--input-label-color);
+}
+
+.select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.select-container:focus-within {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+.select-container.is-invalid {
+  border-color: var(--input-error-color);
+}
+
+.select-container.is-invalid:focus-within {
+  box-shadow: 0 0 0 3px var(--input-error-ring);
+}
+
+.select-container.size-sm { height: 34px; }
+.select-container.size-md { height: 42px; }
+.select-container.size-lg { height: 50px; }
+.select-container.size-big { height: 58px; }
+
+.select-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  color: var(--input-icon-color);
+  font-size: 18px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.select-field {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--input-text-color);
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.select-container:has(.select-icon) .select-field {
+  padding-left: 0;
+}
+
+.select-field.is-placeholder {
+  color: var(--input-placeholder-color);
+}
+
+.select-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  color: var(--input-icon-color);
+  font-size: 16px;
+  pointer-events: none;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.select-container:focus-within .select-chevron {
+  transform: rotate(180deg);
+  color: var(--input-focus-border);
+}
+
+.select-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.select-error-text {
+  font-size: 12px;
+  color: var(--input-error-color);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.select-error-text::before {
+  content: "●";
+  font-size: 6px;
+}

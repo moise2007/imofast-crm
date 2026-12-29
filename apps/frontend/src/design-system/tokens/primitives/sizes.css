@@ -1,0 +1,65 @@
+/**
+ * Design System — Sizes
+ *
+ * Définit les dimensions primitives réutilisables
+ * par les composants et les éléments de l'interface.
+ *
+ * Convention :
+ * - Les tokens décrivent uniquement des dimensions.
+ * - Ils sont indépendants des composants et des thèmes.
+ * - Les dimensions spécifiques à un composant doivent être
+ *   définies dans les component tokens.
+ *
+ * Exemples :
+ * - taille d'une icône
+ * - taille d'un avatar
+ * - hauteur d'un contrôle
+ * - dimension d'un élément interactif
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Extra Small                                                         */
+  /* ------------------------------------------------------------------ */
+
+  --size-1: 4px;
+  --size-2: 8px;
+  --size-3: 12px;
+  --size-4: 16px;
+
+  /* ------------------------------------------------------------------ */
+  /* Small                                                               */
+  /* ------------------------------------------------------------------ */
+
+  --size-5: 20px;
+  --size-6: 24px;
+  --size-7: 28px;
+  --size-8: 32px;
+
+  /* ------------------------------------------------------------------ */
+  /* Medium                                                              */
+  /* ------------------------------------------------------------------ */
+
+  --size-9: 36px;
+  --size-10: 40px;
+  --size-11: 44px;
+  --size-12: 48px;
+
+  /* ------------------------------------------------------------------ */
+  /* Large                                                               */
+  /* ------------------------------------------------------------------ */
+
+  --size-14: 56px;
+  --size-16: 64px;
+  --size-20: 80px;
+  --size-24: 96px;
+
+  /* ------------------------------------------------------------------ */
+  /* Extra Large                                                         */
+  /* ------------------------------------------------------------------ */
+
+  --size-28: 112px;
+  --size-32: 128px;
+  --size-40: 160px;
+  --size-48: 192px;
+}

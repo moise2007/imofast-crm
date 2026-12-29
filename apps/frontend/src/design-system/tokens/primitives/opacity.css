@@ -1,0 +1,37 @@
+/**
+ * Design System — Opacity
+ *
+ * Définit les valeurs primitives de transparence utilisées
+ * par les composants et les éléments de l'interface.
+ *
+ * Convention :
+ * - 0   = complètement transparent
+ * - 1   = complètement opaque
+ * - Les valeurs sont indépendantes des thèmes Light et Dark.
+ */
+
+:root {
+  /* Transparent */
+  --opacity-0: 0;
+
+  /* Très faible */
+  --opacity-5: 0.05;
+  --opacity-10: 0.1;
+
+  /* Faible */
+  --opacity-20: 0.2;
+  --opacity-30: 0.3;
+
+  /* Moyenne */
+  --opacity-40: 0.4;
+  --opacity-50: 0.5;
+  --opacity-60: 0.6;
+
+  /* Forte */
+  --opacity-70: 0.7;
+  --opacity-80: 0.8;
+  --opacity-90: 0.9;
+
+  /* Complètement opaque */
+  --opacity-100: 1;
+}

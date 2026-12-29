@@ -1,0 +1,28 @@
+-- Table des utilisateurs
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idPublic TEXT NOT NULL UNIQUE,
+    codeAccess TEXT NOT NULL,
+    name TEXT NOT NULL,
+    isApproved BOOLEAN NOT NULL DEFAULT FALSE,
+    email TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL DEFAULT 'user',
+    createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table des tokens de session
+CREATE TABLE IF NOT EXISTS sessionToken (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    refreshToken TEXT NOT NULL,
+    accessToken TEXT NOT NULL,
+    createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table de suivi de la dernière activité
+CREATE TABLE IF NOT EXISTS activites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idPublic TEXT NOT NULL UNIQUE,
+    lastActivity TEXT NOT NULL
+);

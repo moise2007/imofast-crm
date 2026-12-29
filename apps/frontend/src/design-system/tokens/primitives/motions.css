@@ -1,0 +1,38 @@
+/**
+ * Design System — Motion
+ *
+ * Définit les primitives utilisées pour les transitions
+ * et les animations de l'interface.
+ *
+ * Convention :
+ * - Les durées définissent la vitesse d'une animation.
+ * - Les easing functions définissent la courbe du mouvement.
+ * - Ces valeurs sont indépendantes des composants.
+ * - Les composants déterminent ensuite quelle primitive utiliser.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Durations                                                          */
+  /* ------------------------------------------------------------------ */
+
+  --duration-instant: 0ms;
+
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-medium: 300ms;
+  --duration-slow: 400ms;
+  --duration-slower: 500ms;
+
+  /* ------------------------------------------------------------------ */
+  /* Easing                                                              */
+  /* ------------------------------------------------------------------ */
+
+  --ease-linear: linear;
+
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}

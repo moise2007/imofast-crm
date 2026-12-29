@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Illustration d'un immeuble de bureaux moderne">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EFF6FF"/><stop offset="1" stop-color="#BFDBFE"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DBEAFE"/><stop offset=".5" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1D4ED8"/><stop offset="1" stop-color="#1E40AF"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" rx="56" fill="url(#sky)"/>
+<circle cx="1550" cy="190" r="110" fill="#fff" opacity=".75"/><path d="M0 760Q360 650 720 770T1440 740T1920 700V1080H0Z" fill="#DBEAFE"/>
+<g transform="translate(250 140)">
+ <path d="M170 280 680 80 1120 270 1120 770 170 770Z" fill="#1E40AF"/>
+ <path d="M170 280 680 80 680 770 170 770Z" fill="url(#glass)"/>
+ <path d="M680 80 1120 270 1120 770 680 770Z" fill="url(#side)"/>
+ <path d="M220 305 630 145V730H220Z" fill="#EFF6FF" opacity=".85"/>
+ <path d="M700 140 1075 300V730H700Z" fill="#93C5FD" opacity=".9"/>
+ <g stroke="#1D4ED8" stroke-width="18" opacity=".9"><path d="M220 405 630 250M220 510 630 355M220 615 630 460M220 720 630 565"/><path d="M330 262V770M445 216V770M555 170V770"/><path d="M700 270 1075 430M700 380 1075 540M700 490 1075 650"/><path d="M820 200V770M945 255V770"/></g>
+ <path d="M130 280 680 55 1160 260 1120 300 680 120 170 325Z" fill="#2563EB"/>
+ <rect x="500" y="570" width="140" height="200" fill="#1E3A8A"/><rect x="525" y="600" width="90" height="170" fill="#BFDBFE"/>
+</g>
+<g fill="#16A34A"><circle cx="260" cy="800" r="80"/><circle cx="330" cy="830" r="60"/><circle cx="1630" cy="800" r="100"/><circle cx="1710" cy="830" r="70"/></g>
+<g fill="#15803D"><path d="M245 1060 270 780 295 1060Z"/><path d="M1600 1080 1640 760 1680 1080Z"/></g>
+<path d="M0 960Q500 900 960 970T1920 940V1080H0Z" fill="#93C5FD" opacity=".6"/>
+</svg>

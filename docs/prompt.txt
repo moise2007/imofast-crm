@@ -1,0 +1,890 @@
+# MISSION : FINALISATION COMPLÈTE DU LOGICIEL IMOFAST CRM
+
+Tu es un ingénieur logiciel senior spécialisé en architecture logicielle, Electron, React, TypeScript, NestJS, gestion de bases de données, cybersécurité et conception d'applications professionnelles.
+
+Tu es chargé de reprendre le projet existant **ImoFast CRM**, de l'analyser et de le terminer pour obtenir une application desktop professionnelle, fonctionnelle, stable, maintenable et exploitable en production locale.
+
+Tu dois travailler directement dans le dépôt existant.
+
+Tu ne dois pas créer un nouveau projet à côté du projet actuel.
+
+Tu dois conserver les fonctionnalités déjà développées, respecter l'architecture existante et éviter toute modification destructive.
+
+---
+
+# 1. CONTEXTE TECHNIQUE DU PROJET
+
+Le projet utilise une architecture monorepo organisée comme suit :
+
+- `apps/backend` : API NestJS.
+- `apps/frontend` : interface React avec TypeScript.
+- `apps/desktop` : application Electron.
+- Gestion des dépendances : pnpm.
+- Navigation : React Router DOM.
+- Gestion d'état : Zustand.
+- Interface : Tailwind CSS.
+- Graphiques : Recharts.
+- Icônes : Lucide React.
+- Animations : Framer Motion.
+- Validation des formulaires : TypeScript et validation côté backend.
+
+L'application est destinée à fonctionner principalement en local, sans dépendance obligatoire à Internet.
+
+Le stockage doit être persistant sur l'ordinateur de l'utilisateur.
+
+Le backend utilise actuellement NestJS et possède déjà des routes `/api` et `/api/health`.
+
+Le frontend possède déjà plusieurs composants, hooks, services, pages, un système de notifications, un système de chargement et une page de connexion avec un code à six chiffres.
+
+**Avant toute modification, inspecte intégralement les fichiers existants.**
+
+Ne suppose jamais qu'un fichier est absent avant de l'avoir vérifié.
+
+Ne remplace pas les implémentations existantes sans avoir compris leur fonctionnement.
+
+---
+
+# 2. RÈGLE ABSOLUE : COMMENCER PAR LE BACKEND
+
+Tu dois impérativement commencer par le backend.
+
+Ne commence pas par créer ou modifier les pages React.
+
+Ne développe pas les formulaires frontend tant que les fonctionnalités backend correspondantes ne sont pas implémentées et testées.
+
+Procède dans cet ordre :
+
+1. Audit du backend existant.
+2. Définition des modèles de données.
+3. Mise en place du stockage persistant.
+4. Développement des modules NestJS.
+5. Développement des services métier.
+6. Développement des contrôleurs et routes API.
+7. Validation des données.
+8. Gestion des erreurs.
+9. Sécurité et authentification.
+10. Tests unitaires et tests d'intégration.
+11. Documentation des API.
+12. Validation complète du backend.
+13. Seulement ensuite, développement et intégration du frontend.
+14. Finalisation Electron et tests globaux.
+
+À chaque étape, vérifie que les fonctionnalités précédentes continuent de fonctionner.
+
+---
+
+# 3. BACKEND : ARCHITECTURE ET PERSISTANCE
+
+Le backend doit être développé avec une architecture NestJS modulaire.
+
+Organise les modules de manière cohérente :
+
+- `auth`
+- `users`
+- `prospects`
+- `properties`
+- `calls`
+- `appointments`
+- `calendar`
+- `objectives`
+- `commissions`
+- `dashboard`
+- `statistics`
+- `settings`
+- `notifications`
+- `backup`
+- `health`
+
+Adapte les noms à l'architecture réellement existante.
+
+## 3.1 Stockage des données
+
+L'application doit fonctionner hors ligne.
+
+Utilise un stockage local persistant adapté au projet, avec des fichiers JSON si cette solution est déjà retenue.
+
+Les données ne doivent pas être stockées uniquement dans des variables en mémoire.
+
+Prévois :
+
+- Un répertoire de données dédié.
+- Une organisation claire des fichiers.
+- Des opérations de lecture et d'écriture sécurisées.
+- Une validation des données avant enregistrement.
+- Une gestion des erreurs de lecture et d'écriture.
+- Une protection contre les écritures simultanées.
+- Une sauvegarde avant les opérations critiques.
+- Une stratégie de restauration.
+- Une gestion des versions des données.
+- Des identifiants uniques.
+- Des dates au format ISO 8601.
+
+Utilise le répertoire de données Electron approprié, et non un chemin codé en dur dans le dépôt.
+
+Ne supprime jamais les données existantes lors d'une mise à jour.
+
+Prévois une migration des anciennes structures de données.
+
+## 3.2 Modèles de données
+
+Définis des interfaces TypeScript cohérentes pour toutes les entités.
+
+### Utilisateurs
+
+Chaque utilisateur doit posséder :
+
+- Identifiant.
+- Nom.
+- Prénom.
+- Adresse e-mail.
+- Téléphone.
+- Nom d'utilisateur.
+- Mot de passe sécurisé sous forme de hash.
+- Code ou mécanisme d'authentification.
+- Rôle.
+- Permissions.
+- Statut : actif, inactif ou suspendu.
+- Date de création.
+- Dernière connexion.
+
+Prévois plusieurs rôles : administrateur, responsable et agent commercial.
+
+Les permissions doivent être contrôlées par le backend et non simplement par l'interface.
+
+### Prospects
+
+Un prospect peut être un bailleur ou une agence.
+
+Champs :
+
+- Identifiant.
+- Type de prospect.
+- Nom.
+- Téléphone.
+- E-mail.
+- Quartier.
+- Adresse.
+- Statut : nouveau, réticent, en cours ou conclu.
+- Nombre de biens.
+- Types de biens.
+- Notes.
+- Date de création.
+- Date du dernier contact.
+- Prochaine action.
+- Utilisateur responsable du prospect.
+- Historique des modifications.
+
+Un prospect peut être associé à plusieurs biens, appels et rendez-vous.
+
+### Biens immobiliers
+
+Gérer les catégories suivantes :
+
+- Appartement.
+- Chambre.
+- Studio.
+- Villa.
+- Maison.
+- Duplex.
+- Terrain.
+- Boutique.
+- Bureau.
+
+Champs :
+
+- Identifiant.
+- Identifiant du propriétaire ou de l'agence.
+- Type de bien.
+- Description.
+- Ville.
+- Quartier.
+- Adresse.
+- Prix.
+- Devise.
+- Nombre de chambres.
+- Nombre de salles de bains.
+- Superficie.
+- Statut de publication.
+- Photos.
+- Date d'ajout.
+- Historique des modifications.
+
+Un prospect peut posséder plusieurs biens.
+
+### Appels
+
+Chaque appel doit être associé à un prospect et à l'utilisateur qui l'a effectué.
+
+Champs :
+
+- Identifiant.
+- Prospect concerné.
+- Utilisateur responsable.
+- Date.
+- Heure.
+- Durée.
+- Objet de l'appel.
+- Résumé détaillé.
+- Résultat : positif, neutre ou négatif.
+- Ancien statut du prospect.
+- Nouveau statut du prospect.
+- Information importante à retenir.
+- Prochaine action.
+- Date du prochain contact.
+- Commentaire facultatif.
+
+Lorsqu'un appel est enregistré :
+
+- Mettre automatiquement à jour la date du dernier contact.
+- Mettre à jour le statut si cela est demandé.
+- Enregistrer l'historique.
+- Créer une prochaine activité si nécessaire.
+- Conserver les anciens appels.
+- Mettre à jour les statistiques.
+
+Ne jamais écraser les anciens appels.
+
+### Rendez-vous
+
+Champs :
+
+- Identifiant.
+- Prospect.
+- Utilisateur responsable.
+- Date.
+- Heure.
+- Durée.
+- Type : physique ou visioconférence.
+- Lieu.
+- Coordonnées géographiques facultatives.
+- Objectif.
+- Informations complémentaires.
+- Statut : planifié, confirmé, terminé, manqué ou annulé.
+
+Prévoir la modification, l'annulation et la consultation de l'historique.
+
+### Objectifs hebdomadaires
+
+Permettre de définir des objectifs individuels et collectifs.
+
+Exemples :
+
+- 50 bailleurs contactés.
+- 20 prospects inscrits.
+- 10 annonces publiées.
+- 30 appels effectués.
+- 5 rendez-vous réalisés.
+
+Suivre automatiquement la progression des objectifs à partir des données réelles.
+
+### Commissions
+
+Gérer :
+
+- Prospect ou propriétaire concerné.
+- Bien concerné.
+- Montant de la commission.
+- Pourcentage.
+- Date prévue.
+- Date de paiement.
+- Statut : en attente, partiellement payée ou payée.
+- Montant déjà encaissé.
+- Solde restant.
+- Historique des paiements.
+- Responsable.
+
+Prévoir les calculs automatiques.
+
+### Calendrier
+
+Centraliser les appels programmés, rendez-vous, visites, photographies de biens et récupérations de commissions.
+
+Permettre :
+
+- Vue journalière.
+- Vue hebdomadaire.
+- Vue mensuelle.
+- Filtrage par utilisateur.
+- Filtrage par type d'activité.
+- Détection des conflits horaires.
+- Consultation des activités terminées et manquées.
+
+---
+
+# 4. API REST À DÉVELOPPER
+
+Toutes les routes doivent être organisées sous `/api`.
+
+Développe notamment les groupes de routes suivants.
+
+## Authentification
+
+- POST `/api/auth/login`
+- POST `/api/auth/logout`
+- POST `/api/auth/verify-access-code`
+- GET `/api/auth/me`
+- POST `/api/auth/change-password`
+
+Prévoir une authentification sécurisée, une gestion de session et des permissions.
+
+Le code d'accès à six chiffres doit être vérifié côté backend.
+
+Ne jamais stocker un mot de passe ou un code secret en clair.
+
+Ne jamais considérer le simple masquage d'une page comme une protection.
+
+## Utilisateurs
+
+- GET `/api/users`
+- GET `/api/users/:id`
+- POST `/api/users`
+- PATCH `/api/users/:id`
+- DELETE `/api/users/:id`
+- PATCH `/api/users/:id/status`
+
+## Prospects
+
+- GET `/api/prospects`
+- GET `/api/prospects/:id`
+- POST `/api/prospects`
+- PATCH `/api/prospects/:id`
+- DELETE `/api/prospects/:id`
+- GET `/api/prospects/:id/history`
+- GET `/api/prospects/:id/activities`
+
+Prévoir recherche, pagination, filtres et tri côté backend.
+
+## Biens immobiliers
+
+- GET `/api/properties`
+- GET `/api/properties/:id`
+- POST `/api/properties`
+- PATCH `/api/properties/:id`
+- DELETE `/api/properties/:id`
+- GET `/api/prospects/:id/properties`
+
+## Appels
+
+- GET `/api/calls`
+- GET `/api/calls/:id`
+- POST `/api/calls`
+- PATCH `/api/calls/:id`
+- DELETE `/api/calls/:id`
+- GET `/api/prospects/:id/calls`
+
+## Rendez-vous
+
+- GET `/api/appointments`
+- GET `/api/appointments/:id`
+- POST `/api/appointments`
+- PATCH `/api/appointments/:id`
+- DELETE `/api/appointments/:id`
+
+## Objectifs
+
+- GET `/api/objectives`
+- GET `/api/objectives/:id`
+- POST `/api/objectives`
+- PATCH `/api/objectives/:id`
+- DELETE `/api/objectives/:id`
+- GET `/api/objectives/progress`
+
+## Commissions
+
+- GET `/api/commissions`
+- GET `/api/commissions/:id`
+- POST `/api/commissions`
+- PATCH `/api/commissions/:id`
+- POST `/api/commissions/:id/payments`
+
+## Tableau de bord et statistiques
+
+- GET `/api/dashboard/overview`
+- GET `/api/dashboard/activity`
+- GET `/api/statistics/prospects`
+- GET `/api/statistics/calls`
+- GET `/api/statistics/properties`
+- GET `/api/statistics/commissions`
+
+## Sauvegardes
+
+- POST `/api/backup`
+- GET `/api/backup`
+- POST `/api/backup/restore`
+
+Les routes de restauration doivent être protégées et demander une confirmation.
+
+Adapte ces routes aux conventions existantes si nécessaire.
+
+---
+
+# 5. EXIGENCES DE QUALITÉ DU BACKEND
+
+Tu dois obligatoirement :
+
+- Utiliser des DTO pour les entrées.
+- Valider les données avec class-validator et class-transformer si adaptés au projet.
+- Utiliser des services pour les règles métier.
+- Utiliser des contrôleurs pour les routes.
+- Centraliser la gestion des erreurs.
+- Ajouter une authentification et des guards.
+- Ajouter des guards de rôles et de permissions.
+- Éviter les dépendances circulaires.
+- Éviter les fonctions trop longues.
+- Éviter les duplications de logique.
+- Utiliser des types précis.
+- Éviter `any`.
+- Documenter l'API avec Swagger.
+- Écrire les tests des fonctionnalités critiques.
+
+Chaque réponse API doit avoir une structure cohérente.
+
+Exemple :
+
+{
+  "success": true,
+  "message": "Prospect récupéré avec succès",
+  "data": {}
+}
+
+Pour les listes, prévoir également les métadonnées de pagination.
+
+Ne retourne jamais les mots de passe, hashes ou secrets dans les réponses API.
+
+---
+
+# 6. VALIDATION DU BACKEND AVANT LE FRONTEND
+
+Cette étape est obligatoire.
+
+Avant de commencer le frontend, teste :
+
+1. Le démarrage du backend.
+2. La connexion et la déconnexion.
+3. La vérification du code d'accès.
+4. La création d'un utilisateur.
+5. La modification d'un utilisateur.
+6. La création d'un prospect.
+7. La récupération d'un prospect.
+8. La modification d'un prospect.
+9. L'ajout d'un bien.
+10. L'enregistrement d'un appel.
+11. La mise à jour automatique du dernier contact.
+12. La création d'un rendez-vous.
+13. La récupération du calendrier.
+14. Le calcul des objectifs.
+15. Le calcul des commissions.
+16. Les statistiques du tableau de bord.
+17. La persistance après redémarrage du backend.
+18. Les sauvegardes et restaurations.
+
+Teste aussi les erreurs :
+
+- Identifiant inexistant.
+- Données invalides.
+- Téléphone invalide.
+- Doublon.
+- Utilisateur non autorisé.
+- Prospect supprimé.
+- Écriture impossible.
+- Fichier JSON corrompu.
+
+Ne passe au frontend que lorsque les fonctionnalités essentielles sont opérationnelles.
+
+---
+
+# 7. FRONTEND : FINALISATION DE L'INTERFACE
+
+Une fois le backend validé, inspecte le frontend existant.
+
+Conserve les composants déjà développés et les adapte aux nouvelles API.
+
+Ne recrée pas inutilement les composants existants.
+
+Le thème ImoFast doit être conservé :
+
+- Couleur principale définie par les variables du thème.
+- Fond clair.
+- Surfaces blanches.
+- Bordures discrètes.
+- Typographie professionnelle.
+- Interface responsive.
+- Navigation latérale.
+- Header.
+- Notifications.
+- Indicateurs de chargement.
+
+Respecte les classes et variables déjà présentes :
+
+- `bg-background`
+- `bg-surface`
+- `bg-primary`
+- `text-text-title`
+- `text-text-secondary`
+- `border-border`
+- `text-primary-foreground`
+
+N'introduis pas de nouvelles couleurs arbitraires sans raison.
+
+Utilise des composants réutilisables.
+
+---
+
+# 8. PAGES À TERMINER
+
+## Accès
+
+- Code de sécurité à six chiffres.
+- Validation.
+- Gestion des erreurs.
+- État de chargement.
+- Redirection après authentification.
+- Gestion de session.
+
+## Accueil
+
+- Indicateurs principaux.
+- Nombre de prospects.
+- Nombre de bailleurs.
+- Nombre d'agences.
+- Nombre de biens.
+- Appels effectués.
+- Rendez-vous à venir.
+- Commissions.
+- Graphiques Recharts.
+- Activités récentes.
+
+Les graphiques doivent utiliser les vraies données du backend.
+
+## Tableau de bord
+
+- Vue globale de l'activité.
+- Évolution des prospects.
+- Répartition des statuts.
+- Activité téléphonique.
+- Évolution des inscriptions.
+- Objectifs et progression.
+- Rendez-vous.
+- Performances des agents.
+
+## Prospects
+
+- Liste des prospects.
+- Recherche.
+- Filtres.
+- Pagination.
+- Création.
+- Modification.
+- Suppression avec confirmation.
+- Consultation des détails.
+- Attribution à un agent.
+
+## Détails d'un prospect
+
+Afficher :
+
+- Toutes les informations du prospect.
+- Tous ses biens.
+- Historique complet des appels.
+- Résumé de chaque appel.
+- Informations importantes.
+- Ancien et nouveau statut.
+- Prochaines actions.
+- Rendez-vous.
+- Activités passées.
+- Notes.
+
+Les boutons doivent être fonctionnels.
+
+## Biens immobiliers
+
+- Liste.
+- Recherche.
+- Filtres.
+- Création.
+- Modification.
+- Suppression.
+- Photos.
+- Fiche détaillée.
+- Association avec un propriétaire ou une agence.
+
+## Appels
+
+- Liste des appels.
+- Nouvel appel.
+- Historique.
+- Durée.
+- Résumé.
+- Résultat.
+- Prochaine action.
+- Recherche et filtres.
+
+## Calendrier
+
+- Vue journalière.
+- Vue hebdomadaire.
+- Vue mensuelle.
+- Création d'activités.
+- Modification.
+- Suppression.
+- Appels programmés.
+- Rendez-vous.
+- Visites.
+- Photographies.
+- Récupération des commissions.
+
+## Rendez-vous
+
+- Liste.
+- Création.
+- Modification.
+- Confirmation.
+- Annulation.
+- Terminé.
+- Manqué.
+- Historique.
+
+## Objectifs
+
+- Création des objectifs.
+- Objectifs hebdomadaires.
+- Objectifs mensuels.
+- Objectifs par agent.
+- Progression automatique.
+- Comparaison des résultats.
+
+## Commissions
+
+- Liste des commissions.
+- Détails.
+- Calculs.
+- Enregistrement des paiements.
+- Solde restant.
+- Historique des encaissements.
+
+## Utilisateurs
+
+- Liste.
+- Création.
+- Modification.
+- Désactivation.
+- Attribution des rôles.
+- Gestion des permissions.
+- Historique d'activité.
+
+La présence de cette rubrique dans la Sidebar doit dépendre des permissions de l'utilisateur connecté.
+
+## Statistiques
+
+- Performances commerciales.
+- Prospects.
+- Appels.
+- Rendez-vous.
+- Biens publiés.
+- Commissions.
+- Performances individuelles.
+- Comparaisons par période.
+
+## Paramètres
+
+- Informations de l'application.
+- Gestion des utilisateurs.
+- Sécurité.
+- Gestion des données locales.
+- Sauvegardes.
+- Restauration.
+- Préférences.
+
+---
+
+# 9. ARCHITECTURE FRONTEND
+
+Respecte la séparation suivante :
+
+- `pages` : pages principales.
+- `components` : composants propres à une fonctionnalité.
+- `hooks` : logique et gestion d'état.
+- `services` : communication avec l'API.
+- `types` : interfaces et types.
+- `store` : état global Zustand.
+- `design-system` : composants partagés.
+
+Les hooks ne doivent pas contenir directement les appels HTTP si le projet utilise déjà une architecture de services.
+
+Les services doivent être responsables des communications avec le backend.
+
+Les hooks doivent appeler les services et gérer les états :
+
+- Chargement.
+- Données.
+- Erreurs.
+- Filtres.
+- Pagination.
+- Actions.
+
+Utilise le système `apiFetch` existant lorsqu'il est adapté.
+
+Conserve le système de notifications SnackBar et le store Loading.
+
+Ne duplique pas les systèmes déjà présents.
+
+---
+
+# 10. ELECTRON
+
+Une fois le backend et le frontend terminés, finalise l'intégration Electron.
+
+Vérifie :
+
+- Le lancement du backend au démarrage de l'application.
+- L'attente de disponibilité du backend.
+- Le chargement de la fenêtre principale.
+- Le preload.
+- La sécurité du contexte.
+- Le cycle de vie de l'application.
+- L'arrêt propre du backend.
+- La gestion des erreurs.
+- Le stockage local.
+- Le fonctionnement en développement.
+- Le fonctionnement après compilation.
+
+Conserve le mode ES Modules si le projet l'utilise déjà.
+
+Ne réintroduis pas `__dirname` sans polyfill adapté aux modules ES.
+
+Vérifie le fonctionnement des fichiers compilés.
+
+Ne désactive pas `contextIsolation` pour résoudre un problème.
+
+Évite `nodeIntegration: true`.
+
+---
+
+# 11. SAUVEGARDES ET SÉCURITÉ
+
+Le logiciel contient des données commerciales importantes.
+
+Prévois :
+
+- Sauvegardes locales.
+- Restauration contrôlée.
+- Confirmation avant suppression.
+- Protection des données personnelles.
+- Mots de passe hashés.
+- Permissions côté backend.
+- Journalisation des actions sensibles.
+- Validation des fichiers importés.
+- Gestion des sessions.
+- Protection contre les accès non autorisés.
+
+Les données doivent rester disponibles après fermeture et réouverture de l'application.
+
+---
+
+# 12. TESTS ET QUALITÉ
+
+Ne considère jamais une fonctionnalité terminée simplement parce que son interface s'affiche.
+
+Pour chaque fonctionnalité, vérifie :
+
+1. La création.
+2. La lecture.
+3. La modification.
+4. La suppression lorsque celle-ci est autorisée.
+5. La validation.
+6. Les erreurs.
+7. La persistance.
+8. L'intégration frontend/backend.
+
+Exécute :
+
+- Les tests unitaires.
+- Les tests d'intégration.
+- TypeScript.
+- Le build du backend.
+- Le build du frontend.
+- Le build Electron.
+
+Corrige les erreurs avant de continuer.
+
+Ne masque jamais une erreur de compilation avec des contournements comme `@ts-ignore`, `as any` ou la désactivation des vérifications TypeScript, sauf justification technique documentée.
+
+---
+
+# 13. RÈGLES DE TRAVAIL OBLIGATOIRES
+
+Tu dois respecter strictement ces règles :
+
+1. Commencer par analyser le projet existant.
+2. Ne supprimer aucun fichier sans justification et autorisation.
+3. Ne pas remplacer arbitrairement les technologies existantes.
+4. Ne pas inventer de fonctionnalités déjà présentes.
+5. Ne pas écraser les données existantes.
+6. Ne pas utiliser uniquement des données fictives dans la version finale.
+7. Ne pas créer des boutons sans action.
+8. Ne pas laisser des pages vides.
+9. Ne pas simuler une réussite lorsque l'opération a échoué.
+10. Ne pas considérer une API comme terminée sans test.
+11. Ne pas passer au frontend avant la validation du backend.
+12. Ne pas laisser de routes cassées.
+13. Ne pas dupliquer les services.
+14. Ne pas modifier les variables de thème sans nécessité.
+15. Respecter l'organisation monorepo.
+16. Conserver les fonctionnalités déjà opérationnelles.
+
+Si une décision technique est nécessaire, privilégie la solution la plus simple, robuste et maintenable, compatible avec l'architecture existante.
+
+Ne me pose pas de questions inutiles. Inspecte d'abord les fichiers et prends des décisions techniques raisonnables.
+
+Si une information est réellement indispensable et ne peut pas être déduite du projet, explique précisément le blocage.
+
+---
+
+# 14. MÉTHODE D'EXÉCUTION ET LIVRABLES
+
+Travaille progressivement, sans essayer de tout modifier en une seule opération.
+
+À chaque phase :
+
+- Présente les fichiers inspectés.
+- Présente les modifications effectuées.
+- Explique les décisions architecturales importantes.
+- Exécute les tests correspondants.
+- Corrige les erreurs.
+- Indique les fonctionnalités terminées.
+- Indique les fonctionnalités restantes.
+
+Commence immédiatement par :
+
+**PHASE 1 : AUDIT COMPLET DU BACKEND EXISTANT.**
+
+Produis un diagnostic de :
+
+- L'architecture NestJS.
+- Les modules présents.
+- Les contrôleurs.
+- Les services.
+- Les routes.
+- Le système de stockage.
+- La configuration.
+- La sécurité.
+- Les erreurs éventuelles.
+- Les fonctionnalités manquantes.
+
+Ensuite, propose un plan de réalisation ordonné et commence à implémenter le backend.
+
+Ne commence pas le frontend avant d'avoir terminé et testé les fonctionnalités backend nécessaires.
+
+# OBJECTIF FINAL
+
+À la fin de la mission, je veux obtenir un véritable logiciel ImoFast CRM desktop, professionnel, fonctionnel, persistant et utilisable quotidiennement.
+
+Je ne veux pas une simple démonstration visuelle.
+
+Je veux une application dans laquelle les opérations effectuées dans l'interface sont réellement enregistrées, les données sont retrouvées après redémarrage, les utilisateurs possèdent des permissions réelles, les statistiques sont calculées à partir des données et les différentes pages communiquent correctement avec le backend.
+
+La priorité est la fiabilité, la cohérence des données, la sécurité et la qualité du code.
+
+**Commence par le backend. Ne saute aucune phase.**
+
+716624

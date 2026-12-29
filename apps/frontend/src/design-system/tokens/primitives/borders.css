@@ -1,0 +1,32 @@
+/**
+ * Design System — Borders
+ *
+ * Définit les primitives utilisées pour construire
+ * les bordures de l'interface.
+ *
+ * Convention :
+ * - Les primitives définissent l'épaisseur et le style.
+ * - La couleur des bordures est définie dans les semantic tokens.
+ * - Les composants peuvent ensuite créer leurs propres
+ *   component tokens à partir de ces primitives.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Border Width                                                        */
+  /* ------------------------------------------------------------------ */
+
+  --border-width-0: 0px;
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 4px;
+
+  /* ------------------------------------------------------------------ */
+  /* Border Style                                                        */
+  /* ------------------------------------------------------------------ */
+
+  --border-style-solid: solid;
+  --border-style-dashed: dashed;
+  --border-style-dotted: dotted;
+  --border-style-none: none;
+}

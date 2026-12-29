@@ -1,0 +1,48 @@
+/**
+ * Design System — Shadows
+ *
+ * Définit les valeurs primitives utilisées pour représenter
+ * les différents niveaux d'élévation de l'interface.
+ *
+ * Convention :
+ * - Une élévation faible produit une ombre discrète.
+ * - Une élévation élevée produit une ombre plus visible.
+ * - Les primitives ne dépendent d'aucun composant.
+ */
+
+:root {
+  /* Aucun effet d'élévation */
+  --shadow-none: none;
+
+  /* Élévation très faible */
+  --shadow-xs:
+    0 1px 2px rgb(15 23 42 / 0.05);
+
+  /* Élévation faible */
+  --shadow-sm:
+    0 1px 3px rgb(15 23 42 / 0.1),
+    0 1px 2px rgb(15 23 42 / 0.06);
+
+  /* Élévation standard */
+  --shadow-md:
+    0 4px 6px rgb(15 23 42 / 0.1),
+    0 2px 4px rgb(15 23 42 / 0.06);
+
+  /* Élévation moyenne */
+  --shadow-lg:
+    0 10px 15px rgb(15 23 42 / 0.1),
+    0 4px 6px rgb(15 23 42 / 0.05);
+
+  /* Élévation importante */
+  --shadow-xl:
+    0 20px 25px rgb(15 23 42 / 0.1),
+    0 8px 10px rgb(15 23 42 / 0.04);
+
+  /* Très forte élévation */
+  --shadow-2xl:
+    0 25px 50px rgb(15 23 42 / 0.15);
+
+  /* Ombre interne */
+  --shadow-inner:
+    inset 0 2px 4px rgb(15 23 42 / 0.06);
+}

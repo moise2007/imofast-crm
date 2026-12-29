@@ -1,0 +1,29 @@
+/* ce fichier permet de reunir les proprites css definir pour l'application*/
+
+/* import du style primitif */
+@import "./primitives/breakpoints.css";
+@import "./primitives/color.css";
+@import "./primitives/raduis.css";
+@import "./primitives/shadows.css";
+@import "./primitives/spacing.css";
+@import "./primitives/typography.css";
+@import "./primitives/borders.css";
+@import "./primitives/motions.css";
+@import "./primitives/sizes.css";
+@import "./primitives/z_index.css";
+@import "./primitives/opacity.css";
+
+
+
+
+/* import du style sementique */
+@import "./sementic/dark.css";
+@import "./sementic/light.css";
+
+
+/* import des classe et proprietes pour les components */
+@import "./component/button.css";
+@import "./component/card.css";
+@import "./component/input.css";
+
+

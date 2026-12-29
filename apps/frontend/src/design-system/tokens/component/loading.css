@@ -1,0 +1,33 @@
+.containerLoadingPage{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 500; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-loading);
+    height: 100vh;
+    background: var(--color-bg-loading);
+}
+.loading{
+    border-top: 5px solid var(--color-primary);
+    border-left: 3px solid var(--color-primary);
+    min-height: 8rem;
+    min-width: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    animation: rotate infinite 1s linear;
+}
+
+@keyframes rotate {
+    0%{
+        transform: rotateZ(0deg);
+    }
+    100%{
+        transform: rotateZ(360deg);
+    }
+}

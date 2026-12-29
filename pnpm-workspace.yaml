@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  "@scarf/scarf": true
+  bcrypt: true
+  electron-winstaller: false
+
+  "@firebase/util": true
+  protobufjs: true
+  re2: true

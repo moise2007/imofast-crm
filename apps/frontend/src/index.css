@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "./design-system/tokens/index";
+
+
+
+@keyframes brand-float {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    25% {
+        transform: translate3d(
+            var(--move-x),
+            calc(var(--move-y) * -0.4),
+            0
+        );
+    }
+
+    50% {
+        transform: translate3d(
+            calc(var(--move-x) * -0.5),
+            var(--move-y),
+            0
+        );
+    }
+
+    75% {
+        transform: translate3d(
+            calc(var(--move-x) * 0.3),
+            calc(var(--move-y) * -0.7),
+            0
+        );
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.brand-logo-motion {
+    animation: brand-float ease-in-out infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-logo-motion {
+        animation: none;
+    }
+}

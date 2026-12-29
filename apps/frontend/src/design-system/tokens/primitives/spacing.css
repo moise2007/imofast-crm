@@ -1,0 +1,54 @@
+/**
+ * Design System — Spacing
+ *
+ * Définit l'échelle primitive d'espacement utilisée
+ * par l'ensemble du Design System.
+ *
+ * Convention :
+ * - Base de l'échelle : 4px
+ * - Les valeurs primitives sont indépendantes
+ *   des composants et des thèmes.
+ * - Les composants peuvent utiliser ces valeurs
+ *   directement ou via des component tokens.
+ */
+
+:root {
+  /* Micro spacing */
+  --space-0: 0px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 16px;
+
+  /* Small spacing */
+  --space-9: 18px;
+  --space-10: 20px;
+  --space-11: 22px;
+  --space-12: 24px;
+  --space-14: 28px;
+  --space-16: 32px;
+
+  /* Medium spacing */
+  --space-18: 36px;
+  --space-20: 40px;
+  --space-24: 48px;
+  --space-28: 56px;
+  --space-32: 64px;
+
+  /* Large spacing */
+  --space-36: 72px;
+  --space-40: 80px;
+  --space-44: 88px;
+  --space-48: 96px;
+
+  /* Extra large spacing */
+  --space-56: 112px;
+  --space-64: 128px;
+  --space-72: 144px;
+  --space-80: 160px;
+  --space-96: 192px;
+}

@@ -1,0 +1,47 @@
+.ab-forfait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.ab-forfait:hover {
+  border-color: var(--color-primary);
+}
+
+.ab-forfait-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+}
+
+.ab-forfait-dot-inactif {
+  background: var(--color-secondText);
+}
+
+.ab-forfait-plan {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ab-forfait-fin {
+  font-size: 11px;
+  position: relative;
+  padding-left: 10px;
+}
+
+.ab-forfait-fin::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-secondText);
+}
