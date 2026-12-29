@@ -6,10 +6,7 @@ export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix('api');
   app.useGlobalFilters(new ApiExceptionFilter());
   app.enableCors({
-    origin: (
-      process.env.CORS_ORIGINS ??
-      'http://localhost:5173,http://127.0.0.1:5173,null'
-    ).split(','),
+    origin: ( process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173,https://crm.imofast.org' ).split(','),
     credentials: true,
   });
   app.useGlobalPipes(
