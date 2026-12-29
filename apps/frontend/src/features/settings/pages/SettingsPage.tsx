@@ -1,515 +1,515 @@
 
-import { useState, type FormEvent } from "react";
-import {
-  Settings,
-  Building2,
-  Bell,
-  CalendarDays,
-  Wallet,
-  ShieldCheck,
-  BriefcaseBusiness,
-  Phone,
-  Plug,
-  Database,
-  ChevronRight,
-  Save,
-  RotateCcw,
-  Upload,
-  Mail,
-  MessageSquare,
-  Smartphone,
-  Eye,
-  EyeOff,
-  Check,
-  Plus,
-  X,
-  Download,
-  Info,
-  Palette,
-} from "lucide-react";
+// import { useState, type FormEvent } from "react";
+// import {
+//   Settings,
+//   Building2,
+//   Bell,
+//   CalendarDays,
+//   Wallet,
+//   ShieldCheck,
+//   BriefcaseBusiness,
+//   Phone,
+//   Plug,
+//   Database,
+//   ChevronRight,
+//   Save,
+//   RotateCcw,
+//   Upload,
+//   Mail,
+//   MessageSquare,
+//   Smartphone,
+//   Eye,
+//   EyeOff,
+//   Check,
+//   Plus,
+//   X,
+//   Download,
+//   Info,
+//   Palette,
+// } from "lucide-react";
 
-type SectionId =
-  | "general"
-  | "preferences"
-  | "real-estate"
-  | "prospection"
-  | "calendar"
-  | "notifications"
-  | "payments"
-  | "security"
-  | "integrations"
-  | "maintenance";
+// type SectionId =
+//   | "general"
+//   | "preferences"
+//   | "real-estate"
+//   | "prospection"
+//   | "calendar"
+//   | "notifications"
+//   | "payments"
+//   | "security"
+//   | "integrations"
+//   | "maintenance";
 
-type SettingsState = {
-  general: {
-    name: string;
-    description: string;
-    email: string;
-    phone: string;
-    website: string;
-    language: string;
-    currency: string;
-    timezone: string;
-  };
-  preferences: {
-    dateFormat: string;
-    defaultView: string;
-    compactMode: boolean;
-    confirmDelete: boolean;
-    rememberFilters: boolean;
-  };
-  realEstate: {
-    propertyTypes: string[];
-    statuses: string[];
-    transactionTypes: string[];
-    defaultListingDuration: string;
-    requirePhotos: boolean;
-    minimumPhotos: number;
-  };
-  prospection: {
-    callResults: string[];
-    defaultCallDuration: string;
-    callbackReminder: boolean;
-    defaultCallbackDelay: string;
-    requireCallNotes: boolean;
-  };
-  calendar: {
-    startHour: string;
-    endHour: string;
-    defaultAppointmentDuration: string;
-    reminderBefore: string;
-    workingDays: string[];
-    enableReminders: boolean;
-  };
-  notifications: {
-    email: boolean;
-    browser: boolean;
-    newLeads: boolean;
-    newVisits: boolean;
-    callbacks: boolean;
-    newListings: boolean;
-    payments: boolean;
-    dailySummary: boolean;
-  };
-  payments: {
-    currency: string;
-    commissionType: string;
-    commissionValue: string;
-    paymentMethods: string[];
-    paymentReferencePrefix: string;
-  };
-  security: {
-    twoFactor: boolean;
-    sessionDuration: string;
-    loginAlerts: boolean;
-  };
-};
+// type SettingsState = {
+//   general: {
+//     name: string;
+//     description: string;
+//     email: string;
+//     phone: string;
+//     website: string;
+//     language: string;
+//     currency: string;
+//     timezone: string;
+//   };
+//   preferences: {
+//     dateFormat: string;
+//     defaultView: string;
+//     compactMode: boolean;
+//     confirmDelete: boolean;
+//     rememberFilters: boolean;
+//   };
+//   realEstate: {
+//     propertyTypes: string[];
+//     statuses: string[];
+//     transactionTypes: string[];
+//     defaultListingDuration: string;
+//     requirePhotos: boolean;
+//     minimumPhotos: number;
+//   };
+//   prospection: {
+//     callResults: string[];
+//     defaultCallDuration: string;
+//     callbackReminder: boolean;
+//     defaultCallbackDelay: string;
+//     requireCallNotes: boolean;
+//   };
+//   calendar: {
+//     startHour: string;
+//     endHour: string;
+//     defaultAppointmentDuration: string;
+//     reminderBefore: string;
+//     workingDays: string[];
+//     enableReminders: boolean;
+//   };
+//   notifications: {
+//     email: boolean;
+//     browser: boolean;
+//     newLeads: boolean;
+//     newVisits: boolean;
+//     callbacks: boolean;
+//     newListings: boolean;
+//     payments: boolean;
+//     dailySummary: boolean;
+//   };
+//   payments: {
+//     currency: string;
+//     commissionType: string;
+//     commissionValue: string;
+//     paymentMethods: string[];
+//     paymentReferencePrefix: string;
+//   };
+//   security: {
+//     twoFactor: boolean;
+//     sessionDuration: string;
+//     loginAlerts: boolean;
+//   };
+// };
 
-const initialSettings: SettingsState = {
-  general: {
-    name: "ImoFast CRM",
-    description: "Gestion immobilière et suivi commercial.",
-    email: "contact@imofast.org",
-    phone: "",
-    website: "https://www.imofast.org",
-    language: "Français",
-    currency: "XAF",
-    timezone: "Africa/Douala",
-  },
-  preferences: {
-    dateFormat: "DD/MM/YYYY",
-    defaultView: "Tableau de bord",
-    compactMode: false,
-    confirmDelete: true,
-    rememberFilters: true,
-  },
-  realEstate: {
-    propertyTypes: [
-      "Studio",
-      "Chambre",
-      "Appartement",
-      "Maison",
-      "Villa",
-      "Duplex",
-      "Bureau",
-      "Boutique",
-      "Immeuble",
-      "Terrain",
-    ],
-    statuses: [
-      "Libre",
-      "Occupé",
-      "Réservé",
-      "En construction",
-      "Indisponible",
-    ],
-    transactionTypes: ["Location", "Vente"],
-    defaultListingDuration: "30",
-    requirePhotos: true,
-    minimumPhotos: 3,
-  },
-  prospection: {
-    callResults: [
-      "Intéressé",
-      "Sans réponse",
-      "À rappeler",
-      "Non intéressé",
-      "Converti",
-    ],
-    defaultCallDuration: "5",
-    callbackReminder: true,
-    defaultCallbackDelay: "2",
-    requireCallNotes: false,
-  },
-  calendar: {
-    startHour: "08:00",
-    endHour: "18:00",
-    defaultAppointmentDuration: "30",
-    reminderBefore: "30",
-    workingDays: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
-    enableReminders: true,
-  },
-  notifications: {
-    email: true,
-    browser: true,
-    newLeads: true,
-    newVisits: true,
-    callbacks: true,
-    newListings: true,
-    payments: true,
-    dailySummary: false,
-  },
-  payments: {
-    currency: "XAF",
-    commissionType: "percentage",
-    commissionValue: "5",
-    paymentMethods: ["Orange Money", "MTN Mobile Money"],
-    paymentReferencePrefix: "IMO",
-  },
-  security: {
-    twoFactor: false,
-    sessionDuration: "24",
-    loginAlerts: true,
-  },
-};
+// const initialSettings: SettingsState = {
+//   general: {
+//     name: "ImoFast CRM",
+//     description: "Gestion immobilière et suivi commercial.",
+//     email: "contact@imofast.org",
+//     phone: "",
+//     website: "https://www.imofast.org",
+//     language: "Français",
+//     currency: "XAF",
+//     timezone: "Africa/Douala",
+//   },
+//   preferences: {
+//     dateFormat: "DD/MM/YYYY",
+//     defaultView: "Tableau de bord",
+//     compactMode: false,
+//     confirmDelete: true,
+//     rememberFilters: true,
+//   },
+//   realEstate: {
+//     propertyTypes: [
+//       "Studio",
+//       "Chambre",
+//       "Appartement",
+//       "Maison",
+//       "Villa",
+//       "Duplex",
+//       "Bureau",
+//       "Boutique",
+//       "Immeuble",
+//       "Terrain",
+//     ],
+//     statuses: [
+//       "Libre",
+//       "Occupé",
+//       "Réservé",
+//       "En construction",
+//       "Indisponible",
+//     ],
+//     transactionTypes: ["Location", "Vente"],
+//     defaultListingDuration: "30",
+//     requirePhotos: true,
+//     minimumPhotos: 3,
+//   },
+//   prospection: {
+//     callResults: [
+//       "Intéressé",
+//       "Sans réponse",
+//       "À rappeler",
+//       "Non intéressé",
+//       "Converti",
+//     ],
+//     defaultCallDuration: "5",
+//     callbackReminder: true,
+//     defaultCallbackDelay: "2",
+//     requireCallNotes: false,
+//   },
+//   calendar: {
+//     startHour: "08:00",
+//     endHour: "18:00",
+//     defaultAppointmentDuration: "30",
+//     reminderBefore: "30",
+//     workingDays: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
+//     enableReminders: true,
+//   },
+//   notifications: {
+//     email: true,
+//     browser: true,
+//     newLeads: true,
+//     newVisits: true,
+//     callbacks: true,
+//     newListings: true,
+//     payments: true,
+//     dailySummary: false,
+//   },
+//   payments: {
+//     currency: "XAF",
+//     commissionType: "percentage",
+//     commissionValue: "5",
+//     paymentMethods: ["Orange Money", "MTN Mobile Money"],
+//     paymentReferencePrefix: "IMO",
+//   },
+//   security: {
+//     twoFactor: false,
+//     sessionDuration: "24",
+//     loginAlerts: true,
+//   },
+// };
 
-const sections: {
-  id: SectionId;
-  label: string;
-  description: string;
-  icon: typeof Settings;
-}[] = [
-  {
-    id: "general",
-    label: "Général",
-    description: "Identité et informations du CRM",
-    icon: Building2,
-  },
-  {
-    id: "preferences",
-    label: "Préférences",
-    description: "Affichage et comportement",
-    icon: Palette,
-  },
-  {
-    id: "real-estate",
-    label: "Gestion immobilière",
-    description: "Types de biens et règles",
-    icon: BriefcaseBusiness,
-  },
-  {
-    id: "prospection",
-    label: "Prospection",
-    description: "Appels et relances",
-    icon: Phone,
-  },
-  {
-    id: "calendar",
-    label: "Calendrier",
-    description: "Horaires et rendez-vous",
-    icon: CalendarDays,
-  },
-  {
-    id: "notifications",
-    label: "Notifications",
-    description: "Alertes et rappels",
-    icon: Bell,
-  },
-  {
-    id: "payments",
-    label: "Paiements et commissions",
-    description: "Méthodes et règles financières",
-    icon: Wallet,
-  },
-  {
-    id: "security",
-    label: "Sécurité",
-    description: "Protection et sessions",
-    icon: ShieldCheck,
-  },
-  {
-    id: "integrations",
-    label: "Intégrations",
-    description: "Services et connexions externes",
-    icon: Plug,
-  },
-  {
-    id: "maintenance",
-    label: "Maintenance",
-    description: "Données et informations système",
-    icon: Database,
-  },
-];
+// const sections: {
+//   id: SectionId;
+//   label: string;
+//   description: string;
+//   icon: typeof Settings;
+// }[] = [
+//   {
+//     id: "general",
+//     label: "Général",
+//     description: "Identité et informations du CRM",
+//     icon: Building2,
+//   },
+//   {
+//     id: "preferences",
+//     label: "Préférences",
+//     description: "Affichage et comportement",
+//     icon: Palette,
+//   },
+//   {
+//     id: "real-estate",
+//     label: "Gestion immobilière",
+//     description: "Types de biens et règles",
+//     icon: BriefcaseBusiness,
+//   },
+//   {
+//     id: "prospection",
+//     label: "Prospection",
+//     description: "Appels et relances",
+//     icon: Phone,
+//   },
+//   {
+//     id: "calendar",
+//     label: "Calendrier",
+//     description: "Horaires et rendez-vous",
+//     icon: CalendarDays,
+//   },
+//   {
+//     id: "notifications",
+//     label: "Notifications",
+//     description: "Alertes et rappels",
+//     icon: Bell,
+//   },
+//   {
+//     id: "payments",
+//     label: "Paiements et commissions",
+//     description: "Méthodes et règles financières",
+//     icon: Wallet,
+//   },
+//   {
+//     id: "security",
+//     label: "Sécurité",
+//     description: "Protection et sessions",
+//     icon: ShieldCheck,
+//   },
+//   {
+//     id: "integrations",
+//     label: "Intégrations",
+//     description: "Services et connexions externes",
+//     icon: Plug,
+//   },
+//   {
+//     id: "maintenance",
+//     label: "Maintenance",
+//     description: "Données et informations système",
+//     icon: Database,
+//   },
+// ];
 
-const weekDays = [
-  "Lundi",
-  "Mardi",
-  "Mercredi",
-  "Jeudi",
-  "Vendredi",
-  "Samedi",
-  "Dimanche",
-];
+// const weekDays = [
+//   "Lundi",
+//   "Mardi",
+//   "Mercredi",
+//   "Jeudi",
+//   "Vendredi",
+//   "Samedi",
+//   "Dimanche",
+// ];
 
-function Toggle({
-  checked,
-  onChange,
-  label,
-  description,
-}: {
-  checked: boolean;
-  onChange: (value: boolean) => void;
-  label: string;
-  description?: string;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <div>
-        <p className="text-sm font-medium text-text-title">{label}</p>
-        {description && (
-          <p className="text-xs text-text-secondary mt-1">{description}</p>
-        )}
-      </div>
+// function Toggle({
+//   checked,
+//   onChange,
+//   label,
+//   description,
+// }: {
+//   checked: boolean;
+//   onChange: (value: boolean) => void;
+//   label: string;
+//   description?: string;
+// }) {
+//   return (
+//     <div className="flex items-center justify-between gap-4 py-3">
+//       <div>
+//         <p className="text-sm font-medium text-text-title">{label}</p>
+//         {description && (
+//           <p className="text-xs text-text-secondary mt-1">{description}</p>
+//         )}
+//       </div>
 
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={`w-11 h-6 rounded-full p-1 shrink-0 transition ${
-          checked ? "bg-primary" : "bg-border"
-        }`}
-      >
-        <span
-          className={`block w-4 h-4 rounded-full bg-white transition ${
-            checked ? "translate-x-5" : "translate-x-0"
-          }`}
-        />
-      </button>
-    </div>
-  );
-}
+//       <button
+//         type="button"
+//         role="switch"
+//         aria-checked={checked}
+//         onClick={() => onChange(!checked)}
+//         className={`w-11 h-6 rounded-full p-1 shrink-0 transition ${
+//           checked ? "bg-primary" : "bg-border"
+//         }`}
+//       >
+//         <span
+//           className={`block w-4 h-4 rounded-full bg-white transition ${
+//             checked ? "translate-x-5" : "translate-x-0"
+//           }`}
+//         />
+//       </button>
+//     </div>
+//   );
+// }
 
-function Field({
-  label,
-  value,
-  onChange,
-  placeholder,
-  type = "text",
-  description,
-}: {
-  label: string;
-  value: string | number;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  type?: string;
-  description?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-text-title">{label}</span>
-      {description && (
-        <span className="block text-xs text-text-secondary mt-1">
-          {description}
-        </span>
-      )}
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="mt-2 w-full bg-background border border-border rounded-xl px-3 py-2.5 text-sm text-text-title outline-none focus:border-primary"
-      />
-    </label>
-  );
-}
+// function Field({
+//   label,
+//   value,
+//   onChange,
+//   placeholder,
+//   type = "text",
+//   description,
+// }: {
+//   label: string;
+//   value: string | number;
+//   onChange: (value: string) => void;
+//   placeholder?: string;
+//   type?: string;
+//   description?: string;
+// }) {
+//   return (
+//     <label className="block">
+//       <span className="text-sm font-medium text-text-title">{label}</span>
+//       {description && (
+//         <span className="block text-xs text-text-secondary mt-1">
+//           {description}
+//         </span>
+//       )}
+//       <input
+//         type={type}
+//         value={value}
+//         onChange={(e) => onChange(e.target.value)}
+//         placeholder={placeholder}
+//         className="mt-2 w-full bg-background border border-border rounded-xl px-3 py-2.5 text-sm text-text-title outline-none focus:border-primary"
+//       />
+//     </label>
+//   );
+// }
 
-function SelectField({
-  label,
-  value,
-  onChange,
-  options,
-  description,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { label: string; value: string }[];
-  description?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-sm font-medium text-text-title">{label}</span>
-      {description && (
-        <span className="block text-xs text-text-secondary mt-1">
-          {description}
-        </span>
-      )}
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full bg-background border border-border rounded-xl px-3 py-2.5 text-sm text-text-title outline-none focus:border-primary"
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
+// function SelectField({
+//   label,
+//   value,
+//   onChange,
+//   options,
+//   description,
+// }: {
+//   label: string;
+//   value: string;
+//   onChange: (value: string) => void;
+//   options: { label: string; value: string }[];
+//   description?: string;
+// }) {
+//   return (
+//     <label className="block">
+//       <span className="text-sm font-medium text-text-title">{label}</span>
+//       {description && (
+//         <span className="block text-xs text-text-secondary mt-1">
+//           {description}
+//         </span>
+//       )}
+//       <select
+//         value={value}
+//         onChange={(e) => onChange(e.target.value)}
+//         className="mt-2 w-full bg-background border border-border rounded-xl px-3 py-2.5 text-sm text-text-title outline-none focus:border-primary"
+//       >
+//         {options.map((option) => (
+//           <option key={option.value} value={option.value}>
+//             {option.label}
+//           </option>
+//         ))}
+//       </select>
+//     </label>
+//   );
+// }
 
-function SectionHeading({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="mb-6">
-      <h2 className="text-lg font-semibold text-text-title">{title}</h2>
-      <p className="text-sm text-text-secondary mt-1">{description}</p>
-    </div>
-  );
-}
+// function SectionHeading({
+//   title,
+//   description,
+// }: {
+//   title: string;
+//   description: string;
+// }) {
+//   return (
+//     <div className="mb-6">
+//       <h2 className="text-lg font-semibold text-text-title">{title}</h2>
+//       <p className="text-sm text-text-secondary mt-1">{description}</p>
+//     </div>
+//   );
+// }
 
-function TagEditor({
-  title,
-  description,
-  items,
-  onChange,
-}: {
-  title: string;
-  description: string;
-  items: string[];
-  onChange: (items: string[]) => void;
-}) {
-  const [newValue, setNewValue] = useState("");
+// function TagEditor({
+//   title,
+//   description,
+//   items,
+//   onChange,
+// }: {
+//   title: string;
+//   description: string;
+//   items: string[];
+//   onChange: (items: string[]) => void;
+// }) {
+//   const [newValue, setNewValue] = useState("");
 
-  function addItem() {
-    const value = newValue.trim();
-    if (!value || items.some((item) => item.toLowerCase() === value.toLowerCase())) {
-      return;
-    }
-    onChange([...items, value]);
-    setNewValue("");
-  }
+//   function addItem() {
+//     const value = newValue.trim();
+//     if (!value || items.some((item) => item.toLowerCase() === value.toLowerCase())) {
+//       return;
+//     }
+//     onChange([...items, value]);
+//     setNewValue("");
+//   }
 
-  return (
-    <div className="border border-border rounded-xl p-4 space-y-3">
-      <div>
-        <p className="text-sm font-medium text-text-title">{title}</p>
-        <p className="text-xs text-text-secondary mt-1">{description}</p>
-      </div>
+//   return (
+//     <div className="border border-border rounded-xl p-4 space-y-3">
+//       <div>
+//         <p className="text-sm font-medium text-text-title">{title}</p>
+//         <p className="text-xs text-text-secondary mt-1">{description}</p>
+//       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {items.map((item) => (
-          <span
-            key={item}
-            className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-lg text-xs"
-          >
-            {item}
-            <button
-              type="button"
-              onClick={() => onChange(items.filter((entry) => entry !== item))}
-              className="hover:text-red-500"
-              aria-label={`Supprimer ${item}`}
-            >
-              <X size={13} />
-            </button>
-          </span>
-        ))}
-      </div>
+//       <div className="flex flex-wrap gap-2">
+//         {items.map((item) => (
+//           <span
+//             key={item}
+//             className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-lg text-xs"
+//           >
+//             {item}
+//             <button
+//               type="button"
+//               onClick={() => onChange(items.filter((entry) => entry !== item))}
+//               className="hover:text-red-500"
+//               aria-label={`Supprimer ${item}`}
+//             >
+//               <X size={13} />
+//             </button>
+//           </span>
+//         ))}
+//       </div>
 
-      <div className="flex gap-2">
-        <input
-          value={newValue}
-          onChange={(e) => setNewValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              addItem();
-            }
-          }}
-          placeholder="Ajouter une valeur..."
-          className="flex-1 min-w-0 bg-background border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-primary"
-        />
-        <button
-          type="button"
-          onClick={addItem}
-          className="bg-primary/10 text-primary px-3 rounded-lg"
-          aria-label="Ajouter"
-        >
-          <Plus size={17} />
-        </button>
-      </div>
-    </div>
-  );
-}
+//       <div className="flex gap-2">
+//         <input
+//           value={newValue}
+//           onChange={(e) => setNewValue(e.target.value)}
+//           onKeyDown={(e) => {
+//             if (e.key === "Enter") {
+//               e.preventDefault();
+//               addItem();
+//             }
+//           }}
+//           placeholder="Ajouter une valeur..."
+//           className="flex-1 min-w-0 bg-background border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-primary"
+//         />
+//         <button
+//           type="button"
+//           onClick={addItem}
+//           className="bg-primary/10 text-primary px-3 rounded-lg"
+//           aria-label="Ajouter"
+//         >
+//           <Plus size={17} />
+//         </button>
+//       </div>
+//     </div>
+//   );
+// }
 
 export default function SettingsPage() {
-  const [activeSection, setActiveSection] =
-    useState<SectionId>("general");
+  // const [activeSection, setActiveSection] =
+  //   useState<SectionId>("general");
 
-  const [settings, setSettings] =
-    useState<SettingsState>(initialSettings);
+  // const [settings, setSettings] =
+  //   useState<SettingsState>(initialSettings);
 
-  const [saved, setSaved] = useState(false);
-  const [logoName, setLogoName] = useState("Aucun logo importé");
-  const [showPassword, setShowPassword] = useState(false);
+  // const [saved, setSaved] = useState(false);
+  // const [logoName, setLogoName] = useState("Aucun logo importé");
+  // const [showPassword, setShowPassword] = useState(false);
 
-  function updateSection<K extends keyof SettingsState>(
-    section: K,
-    values: Partial<SettingsState[K]>
-  ) {
-    setSettings((previous) => ({
-      ...previous,
-      [section]: {
-        ...previous[section],
-        ...values,
-      },
-    }));
-    setSaved(false);
-  }
+  // function updateSection<K extends keyof SettingsState>(
+  //   section: K,
+  //   values: Partial<SettingsState[K]>
+  // ) {
+  //   setSettings((previous) => ({
+  //     ...previous,
+  //     [section]: {
+  //       ...previous[section],
+  //       ...values,
+  //     },
+  //   }));
+  //   setSaved(false);
+  // }
 
-  function saveSettings(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  // function saveSettings(event: FormEvent<HTMLFormElement>) {
+  //   event.preventDefault();
 
-    // Démonstration : remplacer par un appel API en production.
-    setSaved(true);
-  }
+  //   // Démonstration : remplacer par un appel API en production.
+  //   setSaved(true);
+  // }
 
-  function resetSettings() {
-    if (!window.confirm("Restaurer les paramètres de démonstration ?")) return;
-    setSettings(initialSettings);
-    setSaved(false);
-  }
+  // function resetSettings() {
+  //   if (!window.confirm("Restaurer les paramètres de démonstration ?")) return;
+  //   setSettings(initialSettings);
+  //   setSaved(false);
+  // }
 
-  const currentSection = sections.find(
-    (section) => section.id === activeSection
-  );
+  // const currentSection = sections.find(
+  //   (section) => section.id === activeSection
+  // );
 
   return (
     <>

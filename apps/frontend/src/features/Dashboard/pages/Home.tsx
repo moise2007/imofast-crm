@@ -1,53 +1,53 @@
 
-import {
-  Users,
-  Phone,
-  CalendarDays,
-  Wallet,
-  TrendingUp,
-  TrendingDown,
-  UserPlus,
-  PhoneCall,
-  CalendarCheck,
-  Banknote,
-  ArrowRight,
-  Target,
-} from "lucide-react";
+// import {
+//   Users,
+//   Phone,
+//   CalendarDays,
+//   Wallet,
+//   TrendingUp,
+//   TrendingDown,
+//   UserPlus,
+//   PhoneCall,
+//   CalendarCheck,
+//   Banknote,
+//   ArrowRight,
+//   Target,
+// } from "lucide-react";
 
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
+// import {
+//   ResponsiveContainer,
+//   BarChart,
+//   Bar,
+//   XAxis,
+//   YAxis,
+//   CartesianGrid,
+//   Tooltip,
+//   PieChart,
+//   Pie,
+//   Cell,
+// } from "recharts";
 
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 
-import { useHomeDashboard } from "../hooks/useHomeDashboard";
+// import { useHomeDashboard } from "../hooks/useHomeDashboard";
 
-// -----------------------------------------
-// Icônes des indicateurs
-// -----------------------------------------
+// // -----------------------------------------
+// // Icônes des indicateurs
+// // -----------------------------------------
 
-const STAT_ICONS = [
-  Users,
-  Phone,
-  CalendarDays,
-  Wallet,
-];
+// const STAT_ICONS = [
+//   Users,
+//   Phone,
+//   CalendarDays,
+//   Wallet,
+// ];
 
-const ACTIVITY_ICONS = {
-  prospect: UserPlus,
-  call: PhoneCall,
-  appointment: CalendarCheck,
-  commission: Banknote,
-};
+// const ACTIVITY_ICONS = {
+//   prospect: UserPlus,
+//   call: PhoneCall,
+//   appointment: CalendarCheck,
+//   commission: Banknote,
+// };
 
 // -----------------------------------------
 // Home
@@ -55,16 +55,16 @@ const ACTIVITY_ICONS = {
 
 export default function Home() {
 
-  const {
-    stats,
-    callsChart,
-    prospectsChart,
-    objectives,
-    recentActivities,
-  } = useHomeDashboard();
+  // const {
+  //   stats,
+  //   callsChart,
+  //   prospectsChart,
+  //   objectives,
+  //   recentActivities,
+  // } = useHomeDashboard();
 
-  const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("fr-FR").format(value);
+  // const formatCurrency = (value: number) =>
+  //   new Intl.NumberFormat("fr-FR").format(value);
 
   return (
     <>
