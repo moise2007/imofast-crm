@@ -1105,6 +1105,11 @@ export default function CommissionsPage() {
   ] as const;
 
   return (
+    <>
+      <h1>en cours de developpement</h1>
+    </>
+  )
+  return (
     <div className="mx-auto w-full max-w-5xl space-y-6 pb-24 sm:pb-6">
       {/* En-tête */}
       <header className="flex items-start justify-between gap-4">
