@@ -67,6 +67,11 @@ export default function Home() {
     new Intl.NumberFormat("fr-FR").format(value);
 
   return (
+    <>
+      <h1>en cours de developpement</h1>
+    </>
+  )
+  return (
     <main className="min-h-full space-y-8 bg-background p-6 md:p-8">
 
       {/* ---------------------------------- */}

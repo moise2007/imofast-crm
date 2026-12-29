@@ -512,6 +512,12 @@ export default function SettingsPage() {
   );
 
   return (
+    <>
+      <h1>en cours de developpement</h1>
+    </>
+  )
+
+  return (
     <div className="min-h-screen bg-background p-4 md:p-6 space-y-6">
       {/* En-tête */}
       <div>
