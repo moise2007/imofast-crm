@@ -1109,243 +1109,243 @@ export default function CommissionsPage() {
       <h1>en cours de developpement</h1>
     </>
   )
-  return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 pb-24 sm:pb-6">
-      {/* En-tête */}
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-text-title">Commissions</h1>
-          <p className="mt-1 max-w-lg text-sm leading-6 text-text-secondary">
-            Suis ce que tes activités ImoFast te rapportent, période après période.
-          </p>
-        </div>
+  // return (
+  //   <div className="mx-auto w-full max-w-5xl space-y-6 pb-24 sm:pb-6">
+  //     {/* En-tête */}
+  //     <header className="flex items-start justify-between gap-4">
+  //       <div>
+  //         <h1 className="text-2xl font-bold text-text-title">Commissions</h1>
+  //         <p className="mt-1 max-w-lg text-sm leading-6 text-text-secondary">
+  //           Suis ce que tes activités ImoFast te rapportent, période après période.
+  //         </p>
+  //       </div>
 
-        <button
-          type="button"
-          onClick={() => setShowAddModal(true)}
-          className="hidden shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover sm:inline-flex"
-        >
-          <Plus size={17} />
-          Ajouter une commission
-        </button>
-      </header>
+  //       <button
+  //         type="button"
+  //         onClick={() => setShowAddModal(true)}
+  //         className="hidden shrink-0 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover sm:inline-flex"
+  //       >
+  //         <Plus size={17} />
+  //         Ajouter une commission
+  //       </button>
+  //     </header>
 
-      {/* Portefeuille */}
-      <WalletCard
-        total={totalWallet}
-        count={commissions.length}
-        average={average}
-        lastDate={latestDate}
-      />
+  //     {/* Portefeuille */}
+  //     <WalletCard
+  //       total={totalWallet}
+  //       count={commissions.length}
+  //       average={average}
+  //       lastDate={latestDate}
+  //     />
 
-      {/* Onglets */}
-      <nav className="flex gap-1 border-b border-border" aria-label="Sections">
-        {tabs.map(({ id, label, icon: Icon }) => {
-          const active = activeTab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setActiveTab(id)}
-              aria-current={active ? "page" : undefined}
-              className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold transition ${
-                active ? "text-primary" : "text-text-tertiary hover:text-text-title"
-              }`}
-            >
-              <Icon size={17} />
-              {label}
-              {active && (
-                <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
-              )}
-            </button>
-          );
-        })}
-      </nav>
+  //     {/* Onglets */}
+  //     <nav className="flex gap-1 border-b border-border" aria-label="Sections">
+  //       {tabs.map(({ id, label, icon: Icon }) => {
+  //         const active = activeTab === id;
+  //         return (
+  //           <button
+  //             key={id}
+  //             type="button"
+  //             onClick={() => setActiveTab(id)}
+  //             aria-current={active ? "page" : undefined}
+  //             className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold transition ${
+  //               active ? "text-primary" : "text-text-tertiary hover:text-text-title"
+  //             }`}
+  //           >
+  //             <Icon size={17} />
+  //             {label}
+  //             {active && (
+  //               <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
+  //             )}
+  //           </button>
+  //         );
+  //       })}
+  //     </nav>
 
-      {/* ================= STATISTIQUES ================= */}
-      {activeTab === "statistics" && (
-        <div className="space-y-5">
-          {/* Barre de période */}
-          <div className="space-y-4 rounded-2xl border border-border bg-surface p-4">
-            <Segmented
-              options={INTERVAL_OPTIONS}
-              value={statsInterval}
-              onChange={setStatsInterval}
-            />
+  //     {/* ================= STATISTIQUES ================= */}
+  //     {activeTab === "statistics" && (
+  //       <div className="space-y-5">
+  //         {/* Barre de période */}
+  //         <div className="space-y-4 rounded-2xl border border-border bg-surface p-4">
+  //           <Segmented
+  //             options={INTERVAL_OPTIONS}
+  //             value={statsInterval}
+  //             onChange={setStatsInterval}
+  //           />
 
-            <PeriodNavigator
-              label={getPeriodLabel(statsDateObject, statsInterval)}
-              sublabel={formatRange(statsBounds.start, statsBounds.end)}
-              date={statsDate}
-              onPrev={() => setStatsDate(toISODate(shiftDate(statsDateObject, statsInterval, -1)))}
-              onNext={() => setStatsDate(toISODate(shiftDate(statsDateObject, statsInterval, 1)))}
-              onDateChange={setStatsDate}
-              onToday={() => setStatsDate(toISODate(new Date()))}
-            />
-          </div>
+  //           <PeriodNavigator
+  //             label={getPeriodLabel(statsDateObject, statsInterval)}
+  //             sublabel={formatRange(statsBounds.start, statsBounds.end)}
+  //             date={statsDate}
+  //             onPrev={() => setStatsDate(toISODate(shiftDate(statsDateObject, statsInterval, -1)))}
+  //             onNext={() => setStatsDate(toISODate(shiftDate(statsDateObject, statsInterval, 1)))}
+  //             onDateChange={setStatsDate}
+  //             onToday={() => setStatsDate(toISODate(new Date()))}
+  //           />
+  //         </div>
 
-          {/* Chiffres clés */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <StatCard
-              title="Total de la période"
-              value={formatMoney(periodTotal)}
-              hint={trend !== null ? `Par rapport à ${previousLabel}` : undefined}
-              icon={Wallet}
-              trend={trend}
-            />
-            <StatCard
-              title="Opérations"
-              value={String(statsCommissions.length)}
-              hint="Commissions enregistrées"
-              icon={Receipt}
-            />
-            <StatCard
-              title="Moyenne par opération"
-              value={formatMoney(
-                statsCommissions.length > 0 ? Math.round(periodTotal / statsCommissions.length) : 0
-              )}
-              hint="Montant moyen"
-              icon={TrendingUp}
-            />
-          </div>
+  //         {/* Chiffres clés */}
+  //         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+  //           <StatCard
+  //             title="Total de la période"
+  //             value={formatMoney(periodTotal)}
+  //             hint={trend !== null ? `Par rapport à ${previousLabel}` : undefined}
+  //             icon={Wallet}
+  //             trend={trend}
+  //           />
+  //           <StatCard
+  //             title="Opérations"
+  //             value={String(statsCommissions.length)}
+  //             hint="Commissions enregistrées"
+  //             icon={Receipt}
+  //           />
+  //           <StatCard
+  //             title="Moyenne par opération"
+  //             value={formatMoney(
+  //               statsCommissions.length > 0 ? Math.round(periodTotal / statsCommissions.length) : 0
+  //             )}
+  //             hint="Montant moyen"
+  //             icon={TrendingUp}
+  //           />
+  //         </div>
 
-          {/* Graphique */}
-          <section className="rounded-2xl border border-border bg-surface p-5">
-            <h3 className="font-bold text-text-title">Évolution des commissions</h3>
-            <p className="mt-1 text-xs text-text-tertiary">
-              {statsInterval === "week"
-                ? "Jour par jour."
-                : statsInterval === "month"
-                  ? "Semaine par semaine."
-                  : "Mois par mois."}
-            </p>
+  //         {/* Graphique */}
+  //         <section className="rounded-2xl border border-border bg-surface p-5">
+  //           <h3 className="font-bold text-text-title">Évolution des commissions</h3>
+  //           <p className="mt-1 text-xs text-text-tertiary">
+  //             {statsInterval === "week"
+  //               ? "Jour par jour."
+  //               : statsInterval === "month"
+  //                 ? "Semaine par semaine."
+  //                 : "Mois par mois."}
+  //           </p>
 
-            <div className="mt-5">
-              <CommissionChart data={chartData} />
-            </div>
-          </section>
+  //           <div className="mt-5">
+  //             <CommissionChart data={chartData} />
+  //           </div>
+  //         </section>
 
-          {/* Répartition */}
-          <TypeBreakdown items={typeBreakdown} total={periodTotal} />
-        </div>
-      )}
+  //         {/* Répartition */}
+  //         <TypeBreakdown items={typeBreakdown} total={periodTotal} />
+  //       </div>
+  //     )}
 
-      {/* ================= HISTORIQUE ================= */}
-      {activeTab === "history" && (
-        <div className="space-y-5">
-          {/* Filtres */}
-          <div className="space-y-4 rounded-2xl border border-border bg-surface p-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <Segmented
-                options={[
-                  { value: "period", label: "Par période" },
-                  { value: "day", label: "Date précise" },
-                ] as const}
-                value={historyMode}
-                onChange={setHistoryMode}
-              />
+  //     {/* ================= HISTORIQUE ================= */}
+  //     {activeTab === "history" && (
+  //       <div className="space-y-5">
+  //         {/* Filtres */}
+  //         <div className="space-y-4 rounded-2xl border border-border bg-surface p-4">
+  //           <div className="flex flex-wrap items-center gap-3">
+  //             <Segmented
+  //               options={[
+  //                 { value: "period", label: "Par période" },
+  //                 { value: "day", label: "Date précise" },
+  //               ] as const}
+  //               value={historyMode}
+  //               onChange={setHistoryMode}
+  //             />
 
-              {historyMode === "period" && (
-                <Segmented
-                  options={INTERVAL_OPTIONS}
-                  value={historyInterval}
-                  onChange={setHistoryInterval}
-                />
-              )}
-            </div>
+  //             {historyMode === "period" && (
+  //               <Segmented
+  //                 options={INTERVAL_OPTIONS}
+  //                 value={historyInterval}
+  //                 onChange={setHistoryInterval}
+  //               />
+  //             )}
+  //           </div>
 
-            <PeriodNavigator
-              label={
-                historyMode === "day"
-                  ? formatDate(historyDateObject, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-                  : getPeriodLabel(historyDateObject, historyInterval)
-              }
-              sublabel={
-                historyMode === "period"
-                  ? formatRange(historyBounds.start, historyBounds.end)
-                  : undefined
-              }
-              date={historyDate}
-              onPrev={() => navigateHistory(-1)}
-              onNext={() => navigateHistory(1)}
-              onDateChange={setHistoryDate}
-              onToday={() => setHistoryDate(toISODate(new Date()))}
-            />
-          </div>
+  //           <PeriodNavigator
+  //             label={
+  //               historyMode === "day"
+  //                 ? formatDate(historyDateObject, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+  //                 : getPeriodLabel(historyDateObject, historyInterval)
+  //             }
+  //             sublabel={
+  //               historyMode === "period"
+  //                 ? formatRange(historyBounds.start, historyBounds.end)
+  //                 : undefined
+  //             }
+  //             date={historyDate}
+  //             onPrev={() => navigateHistory(-1)}
+  //             onNext={() => navigateHistory(1)}
+  //             onDateChange={setHistoryDate}
+  //             onToday={() => setHistoryDate(toISODate(new Date()))}
+  //           />
+  //         </div>
 
-          {/* Résumé */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-border bg-surface p-4">
-              <p className="text-xs font-medium text-text-tertiary">Total</p>
-              <p className="mt-2 text-lg font-bold tabular-nums text-text-title sm:text-xl">
-                {formatMoney(historyTotal)}
-              </p>
-            </div>
+  //         {/* Résumé */}
+  //         <div className="grid grid-cols-2 gap-4">
+  //           <div className="rounded-2xl border border-border bg-surface p-4">
+  //             <p className="text-xs font-medium text-text-tertiary">Total</p>
+  //             <p className="mt-2 text-lg font-bold tabular-nums text-text-title sm:text-xl">
+  //               {formatMoney(historyTotal)}
+  //             </p>
+  //           </div>
 
-            <div className="rounded-2xl border border-border bg-surface p-4">
-              <p className="text-xs font-medium text-text-tertiary">Opérations</p>
-              <p className="mt-2 text-lg font-bold tabular-nums text-text-title sm:text-xl">
-                {historyCommissions.length}
-              </p>
-            </div>
-          </div>
+  //           <div className="rounded-2xl border border-border bg-surface p-4">
+  //             <p className="text-xs font-medium text-text-tertiary">Opérations</p>
+  //             <p className="mt-2 text-lg font-bold tabular-nums text-text-title sm:text-xl">
+  //               {historyCommissions.length}
+  //             </p>
+  //           </div>
+  //         </div>
 
-          {/* Liste */}
-          {historyGroups.length === 0 ? (
-            <EmptyState onAdd={() => setShowAddModal(true)} />
-          ) : (
-            <div className="space-y-4">
-              {historyGroups.map((group) => (
-                <section
-                  key={group.key}
-                  className="overflow-hidden rounded-2xl border border-border bg-surface"
-                >
-                  <div className="flex items-center justify-between gap-3 border-b border-divider bg-surface-subtle px-4 py-3">
-                    <div>
-                      <h3 className="text-sm font-bold capitalize text-text-title">{group.label}</h3>
-                      <p className="text-xs text-text-muted">
-                        {group.commissions.length} opération{group.commissions.length > 1 ? "s" : ""}
-                      </p>
-                    </div>
+  //         {/* Liste */}
+  //         {historyGroups.length === 0 ? (
+  //           <EmptyState onAdd={() => setShowAddModal(true)} />
+  //         ) : (
+  //           <div className="space-y-4">
+  //             {historyGroups.map((group) => (
+  //               <section
+  //                 key={group.key}
+  //                 className="overflow-hidden rounded-2xl border border-border bg-surface"
+  //               >
+  //                 <div className="flex items-center justify-between gap-3 border-b border-divider bg-surface-subtle px-4 py-3">
+  //                   <div>
+  //                     <h3 className="text-sm font-bold capitalize text-text-title">{group.label}</h3>
+  //                     <p className="text-xs text-text-muted">
+  //                       {group.commissions.length} opération{group.commissions.length > 1 ? "s" : ""}
+  //                     </p>
+  //                   </div>
 
-                    <p className="text-sm font-bold tabular-nums text-text-title">
-                      {formatMoney(group.total)}
-                    </p>
-                  </div>
+  //                   <p className="text-sm font-bold tabular-nums text-text-title">
+  //                     {formatMoney(group.total)}
+  //                   </p>
+  //                 </div>
 
-                  <div>
-                    {group.commissions.map((commission) => (
-                      <CommissionRow
-                        key={commission.id}
-                        commission={commission}
-                        showDate={historyMode === "period"}
-                        onDelete={handleDeleteCommission}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+  //                 <div>
+  //                   {group.commissions.map((commission) => (
+  //                     <CommissionRow
+  //                       key={commission.id}
+  //                       commission={commission}
+  //                       showDate={historyMode === "period"}
+  //                       onDelete={handleDeleteCommission}
+  //                     />
+  //                   ))}
+  //                 </div>
+  //               </section>
+  //             ))}
+  //           </div>
+  //         )}
+  //       </div>
+  //     )}
 
-      {/* Bouton flottant (mobile) */}
-      <button
-        type="button"
-        onClick={() => setShowAddModal(true)}
-        aria-label="Ajouter une commission"
-        className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:bg-primary-hover sm:hidden"
-      >
-        <Plus size={24} />
-      </button>
+  //     {/* Bouton flottant (mobile) */}
+  //     <button
+  //       type="button"
+  //       onClick={() => setShowAddModal(true)}
+  //       aria-label="Ajouter une commission"
+  //       className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:bg-primary-hover sm:hidden"
+  //     >
+  //       <Plus size={24} />
+  //     </button>
 
-      {showAddModal && (
-        <AddCommissionModal
-          onClose={() => setShowAddModal(false)}
-          onSave={handleAddCommission}
-        />
-      )}
-    </div>
-  );
+  //     {showAddModal && (
+  //       <AddCommissionModal
+  //         onClose={() => setShowAddModal(false)}
+  //         onSave={handleAddCommission}
+  //       />
+  //     )}
+  //   </div>
+  // );
 }
